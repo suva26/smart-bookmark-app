@@ -1,41 +1,67 @@
-# Smart Bookmark App
+# 🔖 Smart Bookmark App
 
-A Next.js App Router app that uses Supabase for:
-- Google OAuth login
-- Private per-user bookmark storage
-- Real-time bookmark list syncing between tabs
+A fullstack bookmark management application built using Next.js 14 and Supabase.  
+Users can securely log in using Google OAuth and manage their personal bookmarks with real-time synchronization.
 
-## Prerequisites (what to download/install)
+---
 
-- Node.js (v18.17+ recommended)
-- npm (v9+ recommended)
-- A Supabase project
-- Google OAuth credentials in Google Cloud Console
+# 🚀 Live Demo
 
-A quick checklist is also provided in `requirements.txt`.
+Vercel Deployment:  
+https://your-vercel-url.vercel.app
 
-## 1) Create Supabase project
+GitHub Repository:  
+https://github.com/your-username/smart-bookmark-app
 
-1. In Supabase Auth > Providers, enable **Google** provider.
-2. Disable **Email** provider to enforce Google OAuth-only auth.
-3. Add redirect URL:
-   - `http://localhost:3000/auth/callback`
-4. In SQL Editor, run `supabase/schema.sql`.
+---
 
-## 2) Configure env vars
+# ✨ Features
 
-Create `.env.local`:
+- 🔐 Google OAuth Authentication (Supabase Auth)
+- 👤 Private per-user bookmarks (Row Level Security)
+- ⚡ Real-time updates across multiple tabs
+- ➕ Add bookmarks
+- ❌ Delete bookmarks
+- 🔄 Automatic sync without page refresh
+- 🌐 Secure cloud deployment using Vercel
 
-```bash
-NEXT_PUBLIC_SUPABASE_URL=your-project-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-```
+---
 
-## 3) Run locally
+# 🛠️ Tech Stack
 
-```bash
-npm install
-npm run dev
-```
+Frontend:
+- Next.js 14 (App Router)
+- React
+- TypeScript
+- Tailwind CSS
 
-Open `http://localhost:3000` and sign in with Google.
+Backend:
+- Supabase
+  - Supabase Auth (Google OAuth)
+  - Supabase Database (PostgreSQL)
+  - Supabase Realtime
+  - Row Level Security (RLS)
+
+Deployment:
+- Vercel
+
+---
+
+# 🔐 Authentication & Security
+
+This app uses Supabase Authentication with Google OAuth.
+
+Security is enforced using Supabase Row Level Security (RLS):
+
+Users can:
+- Read only their own bookmarks
+- Insert only their own bookmarks
+- Delete only their own bookmarks
+
+Policy example:
+
+```sql
+create policy "Users can insert their own bookmarks"
+on public.bookmarks
+for insert
+with check (auth.uid() = user_id);

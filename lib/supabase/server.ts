@@ -1,22 +1,23 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { assertSupabaseEnv, env } from "@/lib/env";
+import { env } from "@/lib/env";
 
-export async function createClient() {
-  assertSupabaseEnv();
+export function createClient() {
+  const cookieStore = cookies();
 
-  const cookieStore = await cookies();
-
-  return createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
+  return createServerClient(env.supabaseUrl!, env.supabaseAnonKey!, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
       },
-      setAll(cookiesToSet) {
+
+      setAll(cookiesToSet: { name: string; value: string; options?: CookieOptions }[]) {
         try {
-          cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
+          cookiesToSet.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options)
+          );
         } catch {
-          // Called from a server component where setting cookies is unsupported.
+          // ignore
         }
       }
     }
