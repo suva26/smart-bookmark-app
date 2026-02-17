@@ -1,0 +1,5 @@
+# Download/install requirements for this project
+Node.js >= 18.17
+npm >= 9
+Supabase project (with Google OAuth enabled)
+Google Cloud OAuth credentials (Client ID + Secret)
